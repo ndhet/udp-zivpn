@@ -1123,7 +1123,7 @@ const express = require('express');
 const { execFile } = require('child_process');
 const fs = require('fs');
 const app = express();
-const PORT = 5888;
+const PORT = 2401;
 const AUTH_KEY_PATH = '/etc/zivpn/api_auth.key';
 const ZIVPN_MANAGER_SCRIPT = '/usr/local/bin/zivpn-manager';
 const authenticate = (req, res, next) => {
@@ -1198,8 +1198,8 @@ echo "$initial_api_key" > /etc/zivpn/api_auth.key
 chmod 600 /etc/zivpn/api_auth.key
 echo "✔ API Key berhasil disimpan!"
 fi
-echo "Opening firewall port 5888 for API..."
-iptables -I INPUT -p tcp --dport 5888 -j ACCEPT
+echo "Opening firewall port 2401 for API..."
+iptables -I INPUT -p tcp --dport 2401 -j ACCEPT
 echo "─── API Setup Complete ───"
 chmod +x /usr/local/bin/update-manager
 (crontab -l 2>/dev/null | grep -v "# zivpn-auto-update") | crontab -
