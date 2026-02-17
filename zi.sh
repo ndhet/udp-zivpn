@@ -3,7 +3,7 @@ echo -e "Updating server"
 sudo apt-get update && apt-get upgrade -y
 systemctl stop zivpn.service
 echo -e "Downloading UDP Service"
-wget https://github.com/ndhet/udp-zivpn/releases/download/v1.0.0/udp-zivpn-linux-amd64 -O /usr/local/bin/zivpn
+wget https://github.com/ndhet/udp-zivpn/releases/download/zivpndhet/udp-zivpn-linux-amd64 -O /usr/local/bin/zivpn
 chmod +x /usr/local/bin/zivpn
 mkdir /etc/zivpn
 wget https://raw.githubusercontent.com/ndhet/udp-zivpn/main/config.json -O /etc/zivpn/config.json
