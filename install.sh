@@ -20,12 +20,12 @@ echo "🔍 Detecting network information..."
 json="$(curl -4 -fsS --max-time 8 https://ipinfo.io/json 2>/dev/null || curl -4 -fsS --max-time 8 http://ip-api.com/json 2>/dev/null || true)"
 
 # Parse JSON for IP and ISP/Org
-IP="$(printf "%s" "$json" | sed -nE '/.*"ip"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/p')"
-ISP="$(printf "%s" "$json" | sed -nE '/.*"org"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/p')"
+IP="$(printf "%s" "$json" | sed -nE 's/.*"ip"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/p')"
+ISP="$(printf "%s" "$json" | sed -nE 's/.*"org"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/p')"
 
 # Fallback for ISP if 'org' is empty
 if [[ -z "$ISP" ]]; then
-    ISP="$(printf "%s" "$json" | sed -nE '/.*"isp"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/p')"
+    ISP="$(printf "%s" "$json" | sed -nE 's/.*"isp"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/p')"
 fi
 
 # Fallback for IP if empty
